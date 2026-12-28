@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YHClient — Your game. Your setup.</title>
+  <style>
+    :root {
+      --bg: #0c0d10;
+      --bg-elevated: #14161c;
+      --bg-card: #181b22;
+      --border: #262a35;
+      --border-strong: #353b4a;
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --text-dim: #6b7280;
+      --accent: #ff6b1a;
+      --accent-2: #ffb300;
+      --accent-soft: rgba(255, 107, 26, 0.14);
+      --radius: 14px;
+      --radius-lg: 20px;
+      --max-w: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+    }
+
+    body {
+      background:
+        radial-gradient(900px 420px at 85% -10%, rgba(255, 107, 26, 0.16), transparent 60%),
+        radial-gradient(700px 360px at 10% 10%, rgba(255, 179, 0, 0.08), transparent 60%),
+        var(--bg);
+      min-height: 100vh;
+      color: var(--text);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(12, 13, 16, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff3d00, #ffb300);
+      box-shadow: 0 0 10px rgba(255, 107, 26, 0.8);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 11px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--text-dim);
+    }
+
+    .btn-primary {
+      border: none;
+      background: linear-gradient(135deg, #ff5100, #ff8f00);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(255, 98, 0, 0.25);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.06);
+    }
+
+    .hero {
+      padding: 68px 0 44px;
+    }
+
+    .eyebrow {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 5.2vw, 4.1rem);
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+      max-width: 14ch;
+      margin-bottom: 18px;
+    }
+
+    .hero-sub {
+      font-size: 1.08rem;
+      color: var(--text-muted);
+      max-width: 58ch;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 40px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 42px;
+    }
+
+    .stat-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+    }
+
+    .stat-num {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, #ff6b1a, #ffc400);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .preview-shell {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+    }
+
+    .preview-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 4px 6px 14px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .preview-img {
+      width: 100%;
+      display: block;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .preview-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 6px 2px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    section.block {
+      padding: 64px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    h2 {
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      letter-spacing: -0.03em;
+      margin-bottom: 10px;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      max-width: 60ch;
+      margin-bottom: 26px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .tabs {
+      display: inline-flex;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 9px 16px;
+      border-radius: 9px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #ff5100, #ff8f00);
+      color: #fff;
+    }
+
+    .tab-count {
+      font-size: 0.78rem;
+      opacity: 0.85;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 260px;
+      max-width: 360px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-dim);
+      font-size: 1rem;
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px 11px 38px;
+      color: var(--text);
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .module-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+
+    .module-name {
+      font-weight: 700;
+      font-size: 0.98rem;
+      margin-bottom: 3px;
+    }
+
+    .module-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .and-more {
+      margin-top: 16px;
+      text-align: center;
+      padding: 14px 18px;
+      border-radius: var(--radius);
+      border: 1px dashed var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 36px 20px;
+      background: var(--bg-elevated);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+
+    .release-card {
+      background:
+        radial-gradient(520px 240px at 90% 50%, rgba(255, 107, 26, 0.14), transparent 70%),
+        var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 34px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .release-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .release-badge img {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 780px) {
+      .nav-links {
+        display: none;
+      }
+      .stats,
+      .modules-grid {
+        grid-template-columns: 1fr;
+      }
+      .release-card {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#top" class="brand">
+        <img src="logo.png" alt="YHClient logo" />
+        <span>YH Client</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#overview">Overview</a>
+        <a href="#modules">Modules</a>
+        <a href="#download">Download</a>
+      </nav>
+      <div class="nav-right">
+        <span class="status-pill"><span class="status-dot"></span>Project / In Development</span>
+        <a href="#modules" class="btn">Explore modules ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section id="overview" class="hero">
+      <div class="container">
+        <div class="eyebrow">YHCLIENT / MINECRAFT CLIENT</div>
+        <h1>Your game. Your modules.</h1>
+        <p class="hero-sub">
+          A focused collection of client and visual modules. No clutter, no made-up extras — just the 60 modules selected for YHClient.
+        </p>
+        <div class="hero-actions">
+          <a href="#modules" class="btn btn-primary">Explore modules ↘</a>
+          <a href="#download" class="btn">Release status ↗</a>
+        </div>
+
+        <div class="stats">
+          <div class="stat-card">
+            <div class="stat-num">28</div>
+            <div class="stat-label">Client modules</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">32</div>
+            <div class="stat-label">Visual modules</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">60</div>
+            <div class="stat-label">Total modules</div>
+          </div>
+        </div>
+
+        <div class="preview-shell">
+          <div class="preview-top">
+            <span>YHCLIENT / CLIENT INTERFACE</span>
+            <span>01 — 01</span>
+          </div>
+          <img class="preview-img" src="client-preview.webp" alt="Podgląd interfejsu YHClient" />
+          <div class="preview-bottom">
+            <span>Interface preview · Concept <strong>YHCLIENT®</strong></span>
+            <span><strong>60 MODULES</strong> One focused client</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="modules" class="block">
+      <div class="container">
+        <div class="eyebrow">01 / MODULE LIBRARY</div>
+        <h2>The complete list.</h2>
+        <p class="section-desc">
+          Exactly 28 Client Modules and 32 Visual Modules. Browse either category or search for a specific module.
+        </p>
+
+        <div class="toolbar">
+          <div class="tabs" role="tablist">
+            <button type="button" class="tab-btn active" data-category="client" role="tab" aria-selected="true">
+              Client <span class="tab-count">28</span>
+            </button>
+            <button type="button" class="tab-btn" data-category="visuals" role="tab" aria-selected="false">
+              Visuals <span class="tab-count">32</span>
+            </button>
+          </div>
+          <div class="search-wrap">
+            <span class="search-icon">⌕</span>
+            <input id="moduleSearch" class="search-input" type="search" placeholder="Search modules..." aria-label="Search modules" />
+          </div>
+        </div>
+
+        <div id="modulesGrid" class="modules-grid"></div>
+        <div class="and-more">and more</div>
+      </div>
+    </section>
+
+    <section id="download" class="block">
+      <div class="container">
+        <div class="release-card">
+          <div>
+            <div class="eyebrow">02 / RELEASE</div>
+            <h2>YHClient is on its way.</h2>
+            <p class="section-desc" style="margin-bottom: 0;">
+              Installation will be available when the client is ready.
+            </p>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 10px;">
+            <span class="status-pill"><span class="status-dot"></span>Release status · Coming soon</span>
+            <div class="release-badge">
+              <span>Installation soon</span>
+              <img src="logo.png" alt="" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>YH Client © 2026 YHClient · 28 Client Modules · 32 Visual Modules</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    const clientModules = [
+      { name: "FPS Counter", desc: "Current frames per second" },
+      { name: "Ping Display", desc: "Network latency in milliseconds" },
+      { name: "Coordinates", desc: "Your position in the world" },
+      { name: "Armor HUD", desc: "Remaining armor durability" },
+      { name: "CPS Counter", desc: "Clicks per second counter" },
+      { name: "Potion HUD", desc: "Active status effects" },
+      { name: "Time Display", desc: "Local clock display" },
+      { name: "Speedometer", desc: "Horizontal movement speed" },
+      { name: "Biome Display", desc: "Current biome name" },
+      { name: "Direction HUD", desc: "Your facing direction" },
+      { name: "Keystrokes", desc: "Live movement and click keys" },
+      { name: "Toggle Sprint", desc: "Keep sprinting without holding key" },
+      { name: "Zoom", desc: "Smooth camera zoom on key hold" },
+      { name: "Auto GG", desc: "Send GG after a finished match" }
+    ];
+
+    const visualModules = [
+      { name: "Fullbright", desc: "Clear visibility in dark caves" },
+      { name: "Custom Crosshair", desc: "Adjustable crosshair shape and size" },
+      { name: "Motion Blur", desc: "Smooth camera movement blur" },
+      { name: "Damage Tint", desc: "Custom screen tint on hit" },
+      { name: "Hit Color", desc: "Highlight entities when struck" },
+      { name: "Block Outline", desc: "Custom targeted block border" },
+      { name: "Time Changer", desc: "Override local client sky time" },
+      { name: "Weather Changer", desc: "Toggle local rain and snow" },
+      { name: "Item Physics", desc: "Flat dropped items on the ground" },
+      { name: "View Model", desc: "Adjust held item position and scale" },
+      { name: "Low Fire", desc: "Lower first-person fire overlay" },
+      { name: "Clear Water", desc: "Improved visibility underwater" },
+      { name: "Particle Multiplier", desc: "Control hit and crit particles" },
+      { name: "Custom Sky", desc: "Custom skybox colors and textures" }
+    ];
+
+    const data = { client: clientModules, visuals: visualModules };
+    let activeCategory = "client";
+
+    const grid = document.getElementById("modulesGrid");
+    const searchInput = document.getElementById("moduleSearch");
+    const tabButtons = document.querySelectorAll(".tab-btn");
+
+    function renderModules() {
+      const q = searchInput.value.trim().toLowerCase();
+      const list = data[activeCategory].filter(
+        (m) => m.name.toLowerCase().includes(q) || m.desc.toLowerCase().includes(q)
+      );
+
+      grid.innerHTML = "";
+      if (list.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = "No modules found. Try another search.";
+        grid.appendChild(empty);
+        return;
+      }
+
+      list.forEach((mod) => {
+        const card = document.createElement("div");
+        card.className = "module-card";
+
+        const title = document.createElement("div");
+        title.className = "module-name";
+        title.textContent = mod.name;
+        const desc = document.createElement("div");
+        desc.className = "module-desc";
+        desc.textContent = mod.desc;
+        card.appendChild(title);
+        card.appendChild(desc);
+
+        grid.appendChild(card);
+      });
+    }
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeCategory = btn.dataset.category;
+        tabButtons.forEach((b) => {
+          const isActive = b === btn;
+          b.classList.toggle("active", isActive);
+          b.setAttribute("aria-selected", String(isActive));
+        });
+        renderModules();
+      });
+    });
+
+    searchInput.addEventListener("input", renderModules);
+    renderModules();
+  </script>
+</body>
+</html>
